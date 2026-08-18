@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proposta de Website | Faleiro & Melo Advocacia</title>
+<meta name="description" content="Apresentação do projeto de novo site para a Faleiro & Melo Advocacia." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --color-bg: #ffffff;
+    --color-bg-soft: #f2f0ec;
+    --color-text: #5a5a5a;
+    --color-text-strong: #33322f;
+    --color-border: #dddddd;
+    --color-dark: #34322e;
+    --color-dark-soft: #45423c;
+    --color-on-dark: #f2ede5;
+    --color-accent: #b08b4f;
+    --color-accent-dark: #8f6f3a;
+    --font-serif: 'DM Serif Display', 'Times New Roman', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --container: 1140px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  img, svg { max-width: 100%; }
+
+  h1, h2, h3 { font-family: var(--font-serif); color: var(--color-text-strong); font-weight: 400; line-height: 1.15; margin: 0; }
+
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 32px; }
+
+  a { color: inherit; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+    max-width: var(--container); margin: 0 auto;
+  }
+  .topbar-label {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--color-text); font-weight: 500;
+  }
+  .topbar-label strong { color: var(--color-text-strong); }
+  .topbar a.cta-small {
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+    padding: 10px 20px; border: 1px solid var(--color-dark);
+    text-decoration: none; color: var(--color-dark);
+    transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+  .topbar a.cta-small:hover { background: var(--color-dark); color: #fff; }
+
+  /* Status banner */
+  .status-banner {
+    background: var(--color-bg-soft);
+    border-bottom: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent-dark);
+  }
+  .status-banner-inner {
+    max-width: var(--container); margin: 0 auto; padding: 16px 32px;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .status-banner strong {
+    color: var(--color-text-strong); font-weight: 600; font-size: 0.88rem;
+    letter-spacing: 0.02em;
+  }
+  .status-banner span {
+    font-size: 0.88rem; color: var(--color-text);
+  }
+
+  /* Cover */
+  .cover {
+    padding: 90px 0 80px;
+    text-align: center;
+  }
+  .cover .eyebrow {
+    font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--color-accent-dark); font-weight: 600; margin-bottom: 22px;
+  }
+  .cover h1 {
+    font-size: clamp(2.3rem, 1.2rem + 3.6vw, 4rem);
+    max-width: 820px; margin: 0 auto 24px;
+  }
+  .cover h1 em { font-style: italic; color: var(--color-accent-dark); }
+  .cover p.lead {
+    max-width: 620px; margin: 0 auto; font-size: 1.1rem; color: var(--color-text);
+  }
+
+  .cover-cta { margin-top: 34px; }
+  .cover-cta-note {
+    margin: 14px auto 0; max-width: 420px;
+    font-size: 0.82rem; color: #9c988e;
+  }
+
+  .cover-frame {
+    margin: 56px auto 0; max-width: 1180px; padding: 0 32px;
+  }
+  .cover-frame .browser-chrome {
+    background: #e9e6df; border-radius: 12px 12px 0 0;
+    padding: 14px 18px; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 30px 70px -20px rgba(30, 27, 20, 0.35);
+  }
+  .browser-chrome .dot { width: 11px; height: 11px; border-radius: 50%; background: #d3cfc6; }
+  .cover-frame img { max-width: 100%; display: block; border-radius: 0 0 12px 12px; box-shadow: 0 30px 70px -20px rgba(30, 27, 20, 0.35); }
+
+  /* Intro / value props */
+  .intro {
+    padding: 100px 0;
+    background: var(--color-bg-soft);
+  }
+  .intro-head { text-align: center; max-width: 680px; margin: 0 auto 60px; }
+  .intro-head .eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-accent-dark); font-weight: 600; margin-bottom: 16px;
+  }
+  .intro-head h2 { font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.3rem); }
+
+  .value-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px;
+    max-width: 980px; margin: 0 auto;
+  }
+  .value-card { text-align: left; }
+  .value-card .num {
+    font-family: var(--font-serif); font-size: 2rem; color: var(--color-accent);
+    margin-bottom: 14px; display: block;
+  }
+  .value-card h3 { font-size: 1.15rem; margin-bottom: 10px; font-family: var(--font-sans); font-weight: 600; color: var(--color-text-strong); }
+  .value-card p { font-size: 0.95rem; margin: 0; }
+
+  /* Section walkthrough */
+  .walk { padding: 90px 0; }
+  .walk-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+  }
+  .walk-row.reverse .walk-text { order: 2; }
+  .walk-row.reverse .walk-media { order: 1; }
+  .walk-text .step {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-accent-dark); font-weight: 600; margin-bottom: 16px;
+  }
+  .walk-text h2 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); margin-bottom: 18px; }
+  .walk-text p { font-size: 1rem; margin-bottom: 0; }
+  .walk-media img {
+    max-width: 100%; display: block;
+    border-radius: 8px;
+    box-shadow: 0 30px 60px -24px rgba(30, 27, 20, 0.28);
+    border: 1px solid var(--color-border);
+  }
+  .walk + .walk { border-top: 1px solid var(--color-border); }
+
+  /* Stacked variant, for wide/short screenshots */
+  .walk-stacked .walk-text {
+    text-align: center; max-width: 620px; margin: 0 auto 48px;
+  }
+  .walk-stacked .walk-media { max-width: 980px; margin: 0 auto; }
+
+  /* Text-only note (no screenshot) */
+  .walk-list { padding: 100px 0; }
+  .walk-note {
+    max-width: 640px; margin: 0 auto; text-align: center;
+    padding: 56px 0;
+  }
+  .walk-note .step {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-accent-dark); font-weight: 600; margin-bottom: 16px;
+  }
+  .walk-note h3 { font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.7rem); margin-bottom: 16px; }
+  .walk-note p { font-size: 1rem; margin: 0 auto; max-width: 560px; }
+
+  /* Gallery */
+  .gallery { padding: 100px 0; }
+  .gallery-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+  .gallery-head .eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-accent-dark); font-weight: 600; margin-bottom: 16px;
+  }
+  .gallery-head h2 { font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.3rem); margin-bottom: 14px; }
+  .gallery-head p { font-size: 0.98rem; max-width: 480px; margin: 0 auto; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    max-width: 1080px; margin: 0 auto;
+  }
+  .gallery-item {
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+    border: 1px solid var(--color-border);
+    cursor: zoom-in; background: var(--color-bg-soft);
+    padding: 0; margin: 0; display: block; width: 100%; font: inherit; -webkit-tap-highlight-color: transparent;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top;
+    display: block; transition: transform 0.4s var(--ease-out);
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item .hint {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(51, 50, 47, 0);
+    transition: background 0.25s var(--ease-out);
+  }
+  .gallery-item .hint svg {
+    width: 30px; height: 30px; color: #fff; opacity: 0;
+    transition: opacity 0.25s var(--ease-out);
+  }
+  .gallery-item:hover .hint { background: rgba(51, 50, 47, 0.32); }
+  .gallery-item:hover .hint svg { opacity: 1; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(20, 19, 17, 0.94);
+    display: none;
+    align-items: center; justify-content: center;
+    touch-action: none;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-stage {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .lightbox-stage img {
+    max-width: 88vw; max-height: 84vh;
+    object-fit: contain;
+    cursor: zoom-in;
+    user-select: none; -webkit-user-drag: none;
+    transition: transform 0.25s var(--ease-out);
+    transform: scale(1) translate(0px, 0px);
+  }
+  .lightbox-stage img.zoomed { cursor: grab; transition: none; }
+  .lightbox-stage img.dragging { cursor: grabbing; }
+  .lightbox-close, .lightbox-prev, .lightbox-next {
+    position: absolute; z-index: 5;
+    background: transparent; border: 1px solid rgba(242,237,229,0.35);
+    color: var(--color-on-dark);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border-radius: 50%;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover {
+    background: rgba(242,237,229,0.12); border-color: var(--color-on-dark);
+  }
+  .lightbox-close { top: 22px; right: 22px; width: 42px; height: 42px; }
+  .lightbox-close svg { width: 18px; height: 18px; }
+  .lightbox-prev, .lightbox-next { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; }
+  .lightbox-prev { left: 18px; }
+  .lightbox-next { right: 18px; }
+  .lightbox-prev svg, .lightbox-next svg { width: 20px; height: 20px; }
+  .lightbox-counter {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    color: #c9c4b8; font-size: 0.82rem; letter-spacing: 0.04em;
+  }
+  .lightbox-zoomhint {
+    position: absolute; bottom: 22px; right: 24px;
+    color: #8f8a7d; font-size: 0.76rem;
+  }
+  @media (max-width: 640px) {
+    .lightbox-prev, .lightbox-next { width: 40px; height: 40px; }
+    .lightbox-zoomhint { display: none; }
+    .lightbox-prev { left: 8px; }
+    .lightbox-next { right: 8px; }
+  }
+
+  /* Differentiators */
+  .tech { padding: 100px 0; background: var(--color-bg-soft); }
+  .tech-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+  .tech-head .eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-accent-dark); font-weight: 600; margin-bottom: 16px;
+  }
+  .tech-head h2 { font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.3rem); }
+  .tech-list {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+    max-width: 1080px; margin: 0 auto; list-style: none; padding: 0;
+  }
+  .tech-list li {
+    min-width: 0;
+    padding: 30px 24px; border: 1px solid var(--color-border); background: var(--color-bg);
+    text-align: center;
+  }
+  .tech-list .icon {
+    width: 40px; height: 40px; margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-accent-dark);
+  }
+  .tech-list .icon svg { width: 26px; height: 26px; }
+  .tech-list h3 { font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; color: var(--color-text-strong); margin-bottom: 8px; }
+  .tech-list p { font-size: 0.85rem; margin: 0; }
+
+  /* CTA final */
+  .final-cta {
+    padding: 100px 0;
+    background: var(--color-dark);
+    color: var(--color-on-dark);
+    text-align: center;
+  }
+  .final-cta .eyebrow {
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--color-accent); font-weight: 600; margin-bottom: 18px;
+  }
+  .final-cta h2 { color: var(--color-on-dark); font-size: clamp(1.9rem, 1.2rem + 2vw, 2.6rem); max-width: 640px; margin: 0 auto 20px; }
+  .final-cta p { max-width: 540px; margin: 0 auto 16px; font-size: 1.02rem; color: #c9c4b8; }
+  .final-cta p.note { font-size: 0.88rem; color: #9c988e; max-width: 460px; margin: 0 auto 40px; }
+  .final-cta .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 16px 34px; font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; transition: all 0.25s var(--ease-out);
+  }
+  .btn-primary { background: var(--color-accent-dark); color: #fff; }
+  .btn-primary:hover { background: var(--color-accent); }
+
+  footer.page-footer {
+    padding: 32px; text-align: center; font-size: 0.82rem; color: #9c988e;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 860px) {
+    .value-grid { grid-template-columns: 1fr; gap: 36px; }
+    .walk-row, .walk-row.reverse { grid-template-columns: 1fr; gap: 32px; }
+    .walk-row.reverse .walk-text, .walk-row.reverse .walk-media { order: initial; }
+    .tech-list { grid-template-columns: repeat(2, 1fr); }
+    .cover { padding: 60px 0 40px; }
+    .walk { padding: 64px 0; }
+    .walk-list { padding: 64px 0; }
+    .walk-note { padding: 40px 0; }
+    .intro, .tech, .final-cta { padding-top: 64px; padding-bottom: 64px; }
+    .topbar-inner { padding: 14px 20px; }
+    .status-banner-inner { padding: 14px 20px; }
+    .cover-frame { padding: 0 16px; }
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    .topbar-inner { flex-wrap: nowrap; gap: 12px; }
+    .topbar-label { font-size: 0.66rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topbar a.cta-small { padding: 9px 14px; font-size: 0.74rem; white-space: nowrap; flex-shrink: 0; }
+    .status-banner-inner { flex-direction: column; gap: 4px; }
+    .tech-list { grid-template-columns: 1fr; }
+    .final-cta .btn { font-size: 0.88rem; padding: 15px 22px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .gallery { padding: 64px 0; }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="topbar-label">Proposta de website &nbsp;•&nbsp; <strong>Faleiro & Melo Advocacia</strong></span>
+      <a class="cta-small" href="#contato">Falar sobre o projeto</a>
+    </div>
+  </div>
+
+  <div class="status-banner">
+    <div class="status-banner-inner">
+      <strong>Projeto em desenvolvimento.</strong>
+      <span>Este material é uma prévia conceitual — o site ainda não está finalizado. A continuidade do desenvolvimento depende da aprovação do escritório. Todas as informações aqui (textos, dados e imagens) são fictícias, usadas apenas para fins de apresentação, e estamos à disposição para fazer as alterações que o escritório desejar.</span>
+    </div>
+  </div>
+
+  <section class="cover">
+    <div class="container">
+      <div class="eyebrow">Apresentação do projeto</div>
+      <h1>Um novo site para a<br><em>Faleiro & Melo Advocacia</em></h1>
+      <p class="lead">
+        Um site institucional moderno, elegante e feito sob medida para transmitir a autoridade técnica
+        do escritório — pensado para causar a primeira boa impressão em quem chega até vocês pela internet.
+      </p>
+      <div class="cover-cta">
+        <a class="btn btn-primary" href="site/" target="_blank" rel="noreferrer">Ver o site ao vivo</a>
+        <p class="cover-cta-note">Versão de demonstração para computador (desktop/web). A versão para celular ainda está em desenvolvimento.</p>
+      </div>
+    </div>
+    <div class="cover-frame">
+      <div class="browser-chrome">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <img src="images/01-hero.png" alt="Página inicial do site" />
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="container">
+      <div class="intro-head">
+        <div class="eyebrow">Por que investir nisso agora</div>
+        <h2>Um site é o primeiro contato do cliente com o escritório</h2>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <span class="num">01</span>
+          <h3>Credibilidade imediata</h3>
+          <p>Um design sério e bem cuidado passa, em segundos, a mesma confiança que o escritório constrói em anos de atuação.</p>
+        </div>
+        <div class="value-card">
+          <span class="num">02</span>
+          <h3>Mais clientes encontrando vocês</h3>
+          <p>Estrutura pensada para buscas no Google e para apresentar com clareza as áreas de atuação do escritório.</p>
+        </div>
+        <div class="value-card">
+          <span class="num">03</span>
+          <h3>Fácil de manter atualizado</h3>
+          <p>Notícias, artigos e boletins organizados em seções próprias, prontas para acompanhar a Reforma Tributária e outras novidades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="walk">
+    <div class="container">
+      <div class="walk-row">
+        <div class="walk-text">
+          <div class="step">Primeira impressão</div>
+          <h2>Uma abertura que já apresenta o escritório</h2>
+          <p>
+            Foto real da sala de reuniões, identidade visual em destaque e uma frase de posicionamento direta:
+            clareza, rigor técnico e visão estratégica. Tudo isso visível assim que a página carrega, sem
+            precisar rolar a tela.
+          </p>
+        </div>
+        <div class="walk-media">
+          <img src="images/01-hero.png" alt="Seção inicial (hero) do site" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="walk walk-stacked">
+    <div class="container">
+      <div class="walk-text">
+        <div class="step">Quem somos</div>
+        <h2>Apresentação institucional com identidade própria</h2>
+        <p>
+          Um resumo direto de quem é a Faleiro & Melo — atuação em direito tributário, societário e
+          contencioso estratégico — com a marca do escritório aplicada como elemento gráfico de fundo,
+          reforçando a identidade visual em toda a página.
+        </p>
+      </div>
+      <div class="walk-media">
+        <img src="images/02-about.png" alt="Seção Quem Somos" />
+      </div>
+    </div>
+  </section>
+
+  <section class="walk">
+    <div class="container">
+      <div class="walk-row">
+        <div class="walk-text">
+          <div class="step">Áreas de atuação &amp; equipe</div>
+          <h2>Serviços e time em um único bloco de fácil leitura</h2>
+          <p>
+            As áreas de atuação numeradas e organizadas em lista, lado a lado com a apresentação da equipe
+            e uma foto real dos profissionais — dando um rosto humano e confiável ao escritório.
+          </p>
+        </div>
+        <div class="walk-media">
+          <img src="images/03-practice.png" alt="Seção Áreas de Atuação e Equipe" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="walk">
+    <div class="container">
+      <div class="walk-row reverse">
+        <div class="walk-text">
+          <div class="step">Publicações</div>
+          <h2>Notícias, artigos e boletins em destaque</h2>
+          <p>
+            Um espaço próprio para publicar conteúdo jurídico — análises, atualizações sobre a Reforma
+            Tributária e boletins periódicos — mostrando que o escritório está sempre atualizado e
+            atento ao que impacta os clientes.
+          </p>
+        </div>
+        <div class="walk-media">
+          <img src="images/04-highlights.png" alt="Seção de notícias e artigos" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="walk walk-stacked">
+    <div class="container">
+      <div class="walk-text">
+        <div class="step">Rodapé &amp; contato</div>
+        <h2>Todos os canais de contato, sempre visíveis</h2>
+        <p>
+          Telefone, e-mail, endereço completo e redes sociais reunidos em um rodapé limpo — sem excesso
+          de informação, só o essencial para quem quer entrar em contato rapidamente.
+        </p>
+      </div>
+      <div class="walk-media">
+        <img src="images/05-footer.png" alt="Rodapé do site" />
+      </div>
+    </div>
+  </section>
+
+  <section class="walk-list">
+    <div class="container">
+      <div class="walk-note">
+        <div class="step">100% responsivo</div>
+        <h3>Perfeito também no celular</h3>
+        <p>
+          A maioria de quem pesquisa um escritório de advocacia faz isso pelo celular. O site é construído
+          para funcionar tão bem no smartphone quanto no computador — mesmo cuidado visual, mesma facilidade de leitura.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container">
+      <div class="gallery-head">
+        <div class="eyebrow">Galeria</div>
+        <h2>Veja o site completo, do topo ao rodapé</h2>
+        <p>Clique em qualquer imagem para abrir em tela cheia, passar para os lados e dar zoom.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <button type="button" class="gallery-item" data-index="0">
+          <img src="images/gallery/slice-01.png" alt="Site completo — parte 1" loading="lazy" />
+          <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><line x1="19" y1="19" x2="14.7" y2="14.7"/><line x1="10" y1="7.3" x2="10" y2="12.7"/><line x1="7.3" y1="10" x2="12.7" y2="10"/></svg></span>
+        </button>
+        <button type="button" class="gallery-item" data-index="1">
+          <img src="images/gallery/slice-02.png" alt="Site completo — parte 2" loading="lazy" />
+          <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><line x1="19" y1="19" x2="14.7" y2="14.7"/><line x1="10" y1="7.3" x2="10" y2="12.7"/><line x1="7.3" y1="10" x2="12.7" y2="10"/></svg></span>
+        </button>
+        <button type="button" class="gallery-item" data-index="2">
+          <img src="images/gallery/slice-03.png" alt="Site completo — parte 3" loading="lazy" />
+          <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><line x1="19" y1="19" x2="14.7" y2="14.7"/><line x1="10" y1="7.3" x2="10" y2="12.7"/><line x1="7.3" y1="10" x2="12.7" y2="10"/></svg></span>
+        </button>
+        <button type="button" class="gallery-item" data-index="3">
+          <img src="images/gallery/slice-04.png" alt="Site completo — parte 4" loading="lazy" />
+          <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><line x1="19" y1="19" x2="14.7" y2="14.7"/><line x1="10" y1="7.3" x2="10" y2="12.7"/><line x1="7.3" y1="10" x2="12.7" y2="10"/></svg></span>
+        </button>
+        <button type="button" class="gallery-item" data-index="4">
+          <img src="images/gallery/slice-05.png" alt="Site completo — parte 5" loading="lazy" />
+          <span class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><line x1="19" y1="19" x2="14.7" y2="14.7"/><line x1="10" y1="7.3" x2="10" y2="12.7"/><line x1="7.3" y1="10" x2="12.7" y2="10"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+      <button type="button" class="lightbox-prev" id="lightboxPrev" aria-label="Anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="15 5 8 12 15 19"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+      <button type="button" class="lightbox-next" id="lightboxNext" aria-label="Próxima">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="9 5 16 12 9 19"/></svg>
+      </button>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+      <div class="lightbox-zoomhint">Clique na imagem para dar zoom</div>
+    </div>
+  </div>
+
+  <section class="tech">
+    <div class="container">
+      <div class="tech-head">
+        <div class="eyebrow">Diferenciais técnicos</div>
+        <h2>Construído com tecnologia moderna</h2>
+      </div>
+      <ul class="tech-list">
+        <li>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          </div>
+          <h3>Carregamento rápido</h3>
+          <p>Site leve, sem travamentos, otimizado para não fazer o visitante esperar.</p>
+        </li>
+        <li>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5" width="14" height="10" rx="1"/><rect x="15.5" y="9" width="6" height="11" rx="1"/></svg>
+          </div>
+          <h3>Responsivo</h3>
+          <p>Layout adaptado para celular, tablet e desktop automaticamente.</p>
+        </li>
+        <li>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6.5"/><line x1="19" y1="19" x2="14.7" y2="14.7"/></svg>
+          </div>
+          <h3>Pronto para o Google</h3>
+          <p>Estrutura pensada para facilitar que o escritório seja encontrado nas buscas.</p>
+        </li>
+        <li>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.5l2.4 6.1 6.1 2.4-6.1 2.4-2.4 6.1-2.4-6.1-6.1-2.4 6.1-2.4z"/></svg>
+          </div>
+          <h3>Identidade própria</h3>
+          <p>Design exclusivo, alinhado à marca e ao posicionamento do escritório.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="final-cta" id="contato">
+    <div class="container">
+      <div class="eyebrow">Próximo passo</div>
+      <h2>Vamos dar continuidade ao projeto?</h2>
+      <p>
+        O que você viu aqui é a proposta conceitual do site. O desenvolvimento completo — com todas as
+        telas, ajustes e publicação — só segue em frente mediante a aprovação do escritório.
+      </p>
+      <p class="note">Me chama pra conversarmos sobre os próximos passos.</p>
+      <div class="cta-buttons">
+        <a class="btn btn-primary" href="https://wa.me/5562981761792" target="_blank" rel="noreferrer">Falar no WhatsApp — (62) 98176-1792</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    Apresentação preparada especialmente para a Faleiro &amp; Melo Advocacia.
+  </footer>
+
+  <script>
+    (function () {
+      var images = Array.from(document.querySelectorAll('.gallery-item')).map(function (btn) {
+        return { src: btn.querySelector('img').src, alt: btn.querySelector('img').alt };
+      });
+
+      var lightbox = document.getElementById('lightbox');
+      var stageImg = document.getElementById('lightboxImg');
+      var counter = document.getElementById('lightboxCounter');
+      var btnClose = document.getElementById('lightboxClose');
+      var btnPrev = document.getElementById('lightboxPrev');
+      var btnNext = document.getElementById('lightboxNext');
+
+      var current = 0;
+      var zoomed = false;
+      var panX = 0, panY = 0;
+      var dragging = false;
+      var dragStart = { x: 0, y: 0 };
+      var touchStartX = null, touchStartY = null;
+
+      function render() {
+        stageImg.src = images[current].src;
+        stageImg.alt = images[current].alt;
+        counter.textContent = (current + 1) + ' / ' + images.length;
+        resetZoom();
+      }
+
+      function open(index) {
+        current = index;
+        render();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        resetZoom();
+      }
+
+      function next() {
+        current = (current + 1) % images.length;
+        render();
+      }
+
+      function prev() {
+        current = (current - 1 + images.length) % images.length;
+        render();
+      }
+
+      function resetZoom() {
+        zoomed = false;
+        panX = 0; panY = 0;
+        stageImg.classList.remove('zoomed', 'dragging');
+        stageImg.style.transform = 'scale(1) translate(0px, 0px)';
+      }
+
+      function toggleZoom(clientX, clientY) {
+        if (!zoomed) {
+          zoomed = true;
+          stageImg.classList.add('zoomed');
+          stageImg.style.transform = 'scale(2.2) translate(0px, 0px)';
+        } else {
+          resetZoom();
+        }
+      }
+
+      document.querySelectorAll('.gallery-item').forEach(function (btn, i) {
+        btn.addEventListener('click', function () { open(i); });
+      });
+
+      btnClose.addEventListener('click', close);
+      btnNext.addEventListener('click', next);
+      btnPrev.addEventListener('click', prev);
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) close();
+      });
+
+      stageImg.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!dragging) toggleZoom(e.clientX, e.clientY);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') next();
+        if (e.key === 'ArrowLeft') prev();
+      });
+
+      // Mouse drag when zoomed
+      stageImg.addEventListener('mousedown', function (e) {
+        if (!zoomed) return;
+        dragging = true;
+        stageImg.classList.add('dragging');
+        dragStart = { x: e.clientX - panX, y: e.clientY - panY };
+        e.preventDefault();
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (!dragging) return;
+        panX = e.clientX - dragStart.x;
+        panY = e.clientY - dragStart.y;
+        stageImg.style.transform = 'scale(2.2) translate(' + (panX / 2.2) + 'px, ' + (panY / 2.2) + 'px)';
+      });
+      window.addEventListener('mouseup', function () {
+        if (dragging) {
+          dragging = false;
+          stageImg.classList.remove('dragging');
+        }
+      });
+
+      // Touch: swipe to navigate when not zoomed, drag to pan when zoomed
+      stageImg.addEventListener('touchstart', function (e) {
+        var t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        if (zoomed) {
+          dragging = true;
+          dragStart = { x: t.clientX - panX * 2.2, y: t.clientY - panY * 2.2 };
+        }
+      }, { passive: true });
+
+      stageImg.addEventListener('touchmove', function (e) {
+        if (zoomed && dragging) {
+          var t = e.touches[0];
+          panX = (t.clientX - dragStart.x) / 2.2;
+          panY = (t.clientY - dragStart.y) / 2.2;
+          stageImg.style.transform = 'scale(2.2) translate(' + panX + 'px, ' + panY + 'px)';
+        }
+      }, { passive: true });
+
+      stageImg.addEventListener('touchend', function (e) {
+        if (zoomed) { dragging = false; return; }
+        if (touchStartX === null) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - touchStartX;
+        var dy = t.clientY - touchStartY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) next(); else prev();
+        }
+        touchStartX = null; touchStartY = null;
+      });
+    })();
+  </script>
+
+</body>
+</html>
